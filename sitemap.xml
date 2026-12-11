@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ardaduhaardali.com/</loc>
-    <lastmod>2026-11-22</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <image:image><image:loc>https://ardaduhaardali.com/media/20ab760d5c.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/37cc9c18b4.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/47dd7ff444.jpg</image:loc></image:image>
@@ -42,11 +42,5 @@
     <image:image><image:loc>https://ardaduhaardali.com/media/e7f2a424f4.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/fa7ec24f01.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://ardaduhaardali.com/hakkinda/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/istatistikler/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/videolar/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/kariyer/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/galeri/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/iletisim/</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://ardaduhaardali.com/en/</loc><lastmod>2026-11-22</lastmod></url>
+  <url><loc>https://ardaduhaardali.com/en/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
