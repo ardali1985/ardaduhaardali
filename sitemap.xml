@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ardaduhaardali.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image><image:loc>https://ardaduhaardali.com/media/20ab760d5c.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/37cc9c18b4.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/47dd7ff444.jpg</image:loc></image:image>
@@ -30,6 +30,14 @@
     <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-16.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-17.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-18.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-19.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-20.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-21.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-22.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-23.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-24.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-25.jpg</image:loc></image:image>
+    <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-anadolu-efes-34-26.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/arda-duha-ardali-portre.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/b1031d3970.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/b678b40fb4.jpg</image:loc></image:image>
@@ -42,5 +50,5 @@
     <image:image><image:loc>https://ardaduhaardali.com/media/e7f2a424f4.jpg</image:loc></image:image>
     <image:image><image:loc>https://ardaduhaardali.com/media/fa7ec24f01.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://ardaduhaardali.com/en/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://ardaduhaardali.com/en/</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>
