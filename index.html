@@ -892,16 +892,16 @@ const DEF = {
    "y": "2025–26"
   },
   {
-   "d": "Okul takımıyla Ortaokullar Türkiye Şampiyonu oldu (U14).",
-   "now": false,
-   "t": "Okyanus Koleji",
-   "y": "2025–26"
-  },
-  {
    "d": "İstanbul ligleri ve EYBL U15'te forma giydi; 1 Ekim 2026'da Teşvikiye U16 karşısında 11 sayı.",
    "now": false,
    "t": "Anadolu Efes U15",
    "y": "2026–27"
+  },
+  {
+   "d": "Okul takımında forma giymeye devam ediyor; 2025–26'da Ortaokullar Türkiye Şampiyonu oldu (U14).",
+   "now": true,
+   "t": "Okyanus Koleji",
+   "y": "2025 – Günümüz"
   },
   {
    "d": "Şu anda Anadolu Efes U16B takımında oynuyor (İstanbul U16 Erkekler Ligi).",
@@ -2279,7 +2279,7 @@ $('#editFab').onclick=openPanel;
 $('#pClose').onclick=()=>$('#pnl').classList.remove('open');
 $('#pUndo').onclick=()=>{S=merge(SAVED);dirty=false;render();buildPanel();setStatus('Değişiklikler geri alındı');$('#pSave').disabled=true;$('#pUndo').disabled=true};
 let saving=false, savedRev=0, needUpgrade=false, authDone=false, autoTried=false;
-const REV=29;
+const REV=30;
 function migrate(c,rev){
   if(rev<15) c=upgrade(c);
   if(rev<16){
@@ -2345,8 +2345,8 @@ function migrate(c,rev){
     c.career=arr(c.career).filter(x=>!/Okyanus/i.test(x.t||''));
     const g=c.general=c.general||{};g.bio=String(g.bio||'').replace(/ ve Okyanus Koleji okul takımında/g,'');
   }
-  if(rev<29){
-    const ok=DEF.career.find(x=>x.t==='Okyanus Koleji'), cr=arr(c.career).filter(x=>x.t!=='Okyanus Koleji'), k=cr.findIndex(x=>x.t==='Anadolu Efes U14');
+  if(rev<30){
+    const ok=DEF.career.find(x=>x.t==='Okyanus Koleji'), cr=arr(c.career).filter(x=>x.t!=='Okyanus Koleji'), k=cr.findIndex(x=>x.t==='Anadolu Efes U15');
     if(ok)cr.splice(k<0?cr.length:k+1,0,clone(ok));
     c.career=cr;
   }
@@ -2481,7 +2481,7 @@ const EN={
 "Sahada ARDA DUHA":"ARDA DUHA on court","Maç özetleri, öne çıkan anlar ve tam maç kayıtları.":"Game highlights, key moments and full game footage.",
 "İzle ▶":"Watch ▶","Maçlar":"Games","Klipler":"Clips","Bu bölümde henüz video yok.":"No videos in this section yet.",
 "Anadolu Efes altyapısında basketbol oynayan genç sporcu. Eyüp Basket Spor Kulübü altyapısında yetişti ve 2023'te U12 kategorisinde Anadolu Efes'e katıldı. 2 metre boyunda, sol elini kullanan bir uzun forvet. Efes'te U12, U13, U14, ve U16B takımlarında forma giydi; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Şu anda Anadolu Efes U16B takımında oynuyor.":"Young basketball player in the Anadolu Efes youth program. He developed in the Eyüp Basket youth system and joined Anadolu Efes at U12 level in 2023. A 2.00 m (6'7\") left-handed power forward, he has played for Efes at U12, U13, U14 and U16B level, and was part of the squad that won both the Istanbul U14 League and the U14 Turkish Championship unbeaten in 2025–26. He currently plays for Anadolu Efes U16B.",
-"Oyuncu CV (PDF)":"Player CV (PDF)","Oyuncu CV'sini aç (PDF)":"Open player CV (PDF)","Okyanus Koleji":"Okyanus College","Okul takımıyla Ortaokullar Türkiye Şampiyonu oldu (U14).":"Won the Turkish Middle School Championship with the school team (U14).","Güncel takım":"Current team","Kullandığı el":"Shooting hand","Önceki kulüp":"Previous club","Anadolu Efes'e geliş":"Joined Anadolu Efes","2023 · transfer":"2023 · transfer","Doğum yılı":"Year of birth","Organizasyonlar":"Competitions","İstanbul U16 Erkekler, EYBL U15":"Istanbul U16 Boys, EYBL U15",
+"Oyuncu CV (PDF)":"Player CV (PDF)","Oyuncu CV'sini aç (PDF)":"Open player CV (PDF)","Okyanus Koleji":"Okyanus College","Okul takımında forma giymeye devam ediyor; 2025–26'da Ortaokullar Türkiye Şampiyonu oldu (U14).":"Continues to play for the school team; won the Turkish Middle School Championship in 2025–26 (U14).","Güncel takım":"Current team","Kullandığı el":"Shooting hand","Önceki kulüp":"Previous club","Anadolu Efes'e geliş":"Joined Anadolu Efes","2023 · transfer":"2023 · transfer","Doğum yılı":"Year of birth","Organizasyonlar":"Competitions","İstanbul U16 Erkekler, EYBL U15":"Istanbul U16 Boys, EYBL U15",
 "Oyun Stili":"Playing Style","Kariyer Geçmişi":"Career History","Eyüp Basket'ten Anadolu Efes'e uzanan basketbol yolculuğu.":"A basketball journey from Eyüp Basket to Anadolu Efes.",
 "Şubat 2021":"February 2021","Aralık 2022":"December 2022","Eylül 2023":"September 2023","2025–Bugün":"2025–Present",
 "İlk basketbol lisansı Eyüp Basket Gençlik ve Spor Kulübü'nde çıktı; altyapıda yetişti.":"Received his first basketball licence at Eyüp Basket Youth and Sports Club and came up through its youth system.",
