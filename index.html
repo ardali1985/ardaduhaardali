@@ -611,6 +611,9 @@ html,body{overflow-x:hidden}
 @media (max-width:560px){.video-grid.shorts .vcard .meta b{font-size:15px!important}.video-grid.shorts .vcard .meta span{font-size:11.5px}}
 @media (min-width:981px){.video-feature{grid-template-columns:2fr 1fr}.video-feature>.vcard{aspect-ratio:auto}}
 .video-feature>.vcard .shade{display:none}
+#pmStage.tall{width:min(100%,calc((100dvh - 190px)*9/16))!important;aspect-ratio:9/16!important;height:auto!important;max-height:none!important;margin-left:auto;margin-right:auto}
+#pmStage.tall video{width:100%;height:100%;object-fit:contain}
+@media (max-width:420px){.gal-tabs{gap:6px}.gal-tabs .tab{padding:9px 12px;font-size:12.5px;letter-spacing:.08em}.video-grid.shorts .vcard .play{width:32px!important;height:32px!important}.video-grid.shorts .yt-badge{left:10px;font-size:9px!important;letter-spacing:.04em!important;padding:4px 6px!important}}
 /* galeri: tek oran, büyük ilk kare */
 .gal-tabs{margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap}
 .gallery{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:auto!important;gap:14px!important}
@@ -1945,6 +1948,7 @@ function openPlayer(it){
   } else if(it.video){
     pmKind='video'; st.className='pm-stage';
     st.innerHTML=`<video id="pmVid" src="${mURL(it.video)}" controls autoplay playsinline></video>`;
+    st.className='pm-stage tall';{const v=$('#pmVid');v.poster=it.cover&&/kisa-/.test(it.cover)?mURL(it.cover):'';v.onloadedmetadata=()=>st.classList.toggle('tall',v.videoHeight>v.videoWidth)}
   } else if(yt){
     pmKind='link'; st.className='pm-stage'+(/\/shorts\//.test(it.yt)?' tall':'');
     const poster=it.cover?`<img src="${mURL(it.cover)}" alt="" class="pm-poster">`:(it.video?`<video src="${mURL(it.video)}#t=1" muted playsinline preload="metadata" class="pm-poster"></video>`:'<div class="pm-poster pm-grad"></div>');
