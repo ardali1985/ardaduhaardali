@@ -617,6 +617,8 @@ html,body{overflow-x:hidden}
 #pmStage.tall{width:min(100%,calc((100dvh - 190px)*9/16))!important;aspect-ratio:9/16!important;height:auto!important;max-height:none!important;margin-left:auto;margin-right:auto}
 #pmStage.tall video{width:100%;height:100%;object-fit:contain}
 @media (max-width:420px){.gal-tabs{gap:6px}.gal-tabs .tab{padding:9px 12px;font-size:12.5px;letter-spacing:.08em}.video-grid.shorts .vcard .play{width:32px!important;height:32px!important}.video-grid.shorts .yt-badge{left:10px;font-size:9px!important;letter-spacing:.04em!important;padding:4px 6px!important}}
+.cv-row{display:flex;margin:22px 0 0}
+@media (max-width:600px){.hero .btns .cv-link{grid-column:1/-1;flex-basis:100%}}
 /* galeri: tek oran, büyük ilk kare */
 .gal-tabs{margin:0 0 18px;display:flex;gap:8px;flex-wrap:wrap}
 .gallery{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:auto!important;gap:14px!important}
@@ -673,6 +675,7 @@ html,body{overflow-x:hidden}
       <div class="btns">
         <a data-t="heroBtn1" href="#videolar" class="btn btn-red">▶ Videoları İzle</a>
         <a data-t="heroBtn2" href="#iletisim" class="btn btn-ghost">İletişime Geç</a>
+        <a href="/cv/Arda-Duha-Ardali-CV-EN.pdf" class="btn btn-ghost cv-link" target="_blank" rel="noopener">Oyuncu CV (PDF)</a>
       </div>
       <div class="bio-strip">
         <div><small>Boy</small><strong data-k="height">2,00 m</strong></div>
@@ -792,6 +795,7 @@ html,body{overflow-x:hidden}
         <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span><small>Konum</small><b data-k="city"></b></span></div>
       </div>
     </div>
+    <div class="cv-row"><a href="/cv/Arda-Duha-Ardali-CV-EN.pdf" class="btn btn-ghost cv-link" target="_blank" rel="noopener">Oyuncu CV'sini aç (PDF)</a></div>
     <details class="cmsg reveal">
       <summary data-t="kBtn">Bizimle iletişime geçin →</summary>
       <form id="cform">
@@ -892,12 +896,6 @@ const DEF = {
    "now": false,
    "t": "Anadolu Efes U15",
    "y": "2026–27"
-  },
-  {
-   "d": "Okul takımında forma giymeye devam ediyor; 2025–26'da Ortaokullar Türkiye Şampiyonu oldu (U14).",
-   "now": true,
-   "t": "Okyanus Koleji",
-   "y": "2025 – Günümüz"
   },
   {
    "d": "Şu anda Anadolu Efes U16B takımında oynuyor (İstanbul U16 Erkekler Ligi).",
@@ -1080,7 +1078,7 @@ const DEF = {
   }
  ],
  "general": {
-  "bio": "2012 doğumlu Arda Duha Ardalı, 2,00 m boyunda, sol elini kullanan bir uzun forvettir. Basketbola Eyüp Basket altyapısında başladı ve 2023'te U12 kategorisinde Anadolu Efes'e transfer oldu. Efes forması altında U12, U13, U14 ve U16B takımlarında oynadı; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Bugün Anadolu Efes U16B takımında ve Okyanus Koleji okul takımında forma giyiyor.",
+  "bio": "2012 doğumlu Arda Duha Ardalı, 2,00 m boyunda, sol elini kullanan bir uzun forvettir. Basketbola Eyüp Basket altyapısında başladı ve 2023'te U12 kategorisinde Anadolu Efes'e transfer oldu. Efes forması altında U12, U13, U14 ve U16B takımlarında oynadı; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Bugün Anadolu Efes U16B takımında forma giyiyor.",
   "born": "2012",
   "city": "İstanbul, Türkiye",
   "contactText": "Kulüp, scout, kamp ve turnuva davetleri için aile ile iletişime geçebilirsiniz.",
@@ -2275,7 +2273,7 @@ $('#editFab').onclick=openPanel;
 $('#pClose').onclick=()=>$('#pnl').classList.remove('open');
 $('#pUndo').onclick=()=>{S=merge(SAVED);dirty=false;render();buildPanel();setStatus('Değişiklikler geri alındı');$('#pSave').disabled=true;$('#pUndo').disabled=true};
 let saving=false, savedRev=0, needUpgrade=false, authDone=false, autoTried=false;
-const REV=27;
+const REV=28;
 function migrate(c,rev){
   if(rev<15) c=upgrade(c);
   if(rev<16){
@@ -2336,6 +2334,10 @@ function migrate(c,rev){
     const cr=clone(arr(c.career)), a=cr.findIndex(x=>x.t==='Okyanus Koleji'), b=cr.findIndex(x=>x.t==='Anadolu Efes U15');
     if(a>=0&&b>=0&&a<b){const t=cr[a];cr[a]=cr[b];cr[b]=t}
     c.career=cr;
+  }
+  if(rev<28){
+    c.career=arr(c.career).filter(x=>!/Okyanus/i.test(x.t||''));
+    const g=c.general=c.general||{};g.bio=String(g.bio||'').replace(/ ve Okyanus Koleji okul takımında/g,'');
   }
   return c;
 }
@@ -2467,8 +2469,8 @@ const EN={
 "TBF’de tüm istatistikler →":"Full statistics on TBF →",
 "Sahada ARDA DUHA":"ARDA DUHA on court","Maç özetleri, öne çıkan anlar ve tam maç kayıtları.":"Game highlights, key moments and full game footage.",
 "İzle ▶":"Watch ▶","Maçlar":"Games","Klipler":"Clips","Bu bölümde henüz video yok.":"No videos in this section yet.",
-"Anadolu Efes altyapısında basketbol oynayan genç sporcu. Eyüp Basket Spor Kulübü altyapısında yetişti ve 2023'te U12 kategorisinde Anadolu Efes'e katıldı. 2 metre boyunda, sol elini kullanan bir uzun forvet. Efes'te U12, U13, U14, ve U16B takımlarında forma giydi; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Şu anda Anadolu Efes U16B takımında ve Okyanus Koleji okul takımında oynuyor.":"Young basketball player in the Anadolu Efes youth program. He developed in the Eyüp Basket youth system and joined Anadolu Efes at U12 level in 2023. A 2.00 m (6'7\") left-handed power forward, he has played for Efes at U12, U13, U14 and U16B level, and was part of the squad that won both the Istanbul U14 League and the U14 Turkish Championship unbeaten in 2025–26. He currently plays for Anadolu Efes U16B and for the Okyanus College school team.",
-"Güncel takım":"Current team","Kullandığı el":"Shooting hand","Önceki kulüp":"Previous club","Anadolu Efes'e geliş":"Joined Anadolu Efes","2023 · transfer":"2023 · transfer","Doğum yılı":"Year of birth","Organizasyonlar":"Competitions","İstanbul U16 Erkekler, EYBL U15":"Istanbul U16 Boys, EYBL U15",
+"Anadolu Efes altyapısında basketbol oynayan genç sporcu. Eyüp Basket Spor Kulübü altyapısında yetişti ve 2023'te U12 kategorisinde Anadolu Efes'e katıldı. 2 metre boyunda, sol elini kullanan bir uzun forvet. Efes'te U12, U13, U14, ve U16B takımlarında forma giydi; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Şu anda Anadolu Efes U16B takımında oynuyor.":"Young basketball player in the Anadolu Efes youth program. He developed in the Eyüp Basket youth system and joined Anadolu Efes at U12 level in 2023. A 2.00 m (6'7\") left-handed power forward, he has played for Efes at U12, U13, U14 and U16B level, and was part of the squad that won both the Istanbul U14 League and the U14 Turkish Championship unbeaten in 2025–26. He currently plays for Anadolu Efes U16B.",
+"Oyuncu CV (PDF)":"Player CV (PDF)","Oyuncu CV'sini aç (PDF)":"Open player CV (PDF)","Güncel takım":"Current team","Kullandığı el":"Shooting hand","Önceki kulüp":"Previous club","Anadolu Efes'e geliş":"Joined Anadolu Efes","2023 · transfer":"2023 · transfer","Doğum yılı":"Year of birth","Organizasyonlar":"Competitions","İstanbul U16 Erkekler, EYBL U15":"Istanbul U16 Boys, EYBL U15",
 "Oyun Stili":"Playing Style","Kariyer Geçmişi":"Career History","Eyüp Basket'ten Anadolu Efes'e uzanan basketbol yolculuğu.":"A basketball journey from Eyüp Basket to Anadolu Efes.",
 "Şubat 2021":"February 2021","Aralık 2022":"December 2022","Eylül 2023":"September 2023","2025–Bugün":"2025–Present",
 "İlk basketbol lisansı Eyüp Basket Gençlik ve Spor Kulübü'nde çıktı; altyapıda yetişti.":"Received his first basketball licence at Eyüp Basket Youth and Sports Club and came up through its youth system.",
@@ -2477,8 +2479,6 @@ const EN={
 "U13 takımının yanı sıra Anadolu Efes B ile U14 organizasyonlarında forma giydi.":"Played for the U13 team and also for Anadolu Efes B in U14 competitions.",
 "İstanbul U14 Ligi ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda.":"Member of the squad that won the Istanbul U14 League and the U14 Turkish Championship unbeaten.",
 "İstanbul ligleri ve EYBL U15'te forma giydi; 1 Ekim 2026'da Teşvikiye U16 karşısında 11 sayı.":"Played in the Istanbul leagues and EYBL U15; scored 11 points against Teşvikiye U16 on 1 October 2026.",
-"Okyanus Koleji":"Okyanus College",
-"Okul takımında forma giymeye devam ediyor; 2025–26'da Ortaokullar Türkiye Şampiyonu oldu (U14).":"Continues to play for the school team; won the Turkish Middle School Championship in 2025–26 (U14).",
 "Şu anda Anadolu Efes U16B takımında oynuyor (İstanbul U16 Erkekler Ligi).":"Currently plays for Anadolu Efes U16B (Istanbul U16 Boys League).",
 "Şampiyonluklar ve Ödüller":"Championships & Awards",
 "U15 EYBL Gelişim Ligi Şampiyonu":"U15 EYBL Development League Champion","Anadolu Efes U15 · 2026–27":"Anadolu Efes U15 · 2026–27",
@@ -2493,7 +2493,7 @@ const EN={
 "E-posta":"Email","Konum":"Location","İstanbul, Türkiye":"Istanbul, Türkiye","İletişime Geçmek İçin Tıkla →":"Click to Get in Touch →",
 "Scout / Değerlendirme":"Scouting / Evaluation","Kamp Daveti":"Camp Invitation","Turnuva Daveti":"Tournament Invitation","Kulüp Teklifi":"Club Offer","Basın":"Press","Diğer":"Other","Gönder":"Send","Konu":"Subject",
 "+1 dk":"+1 min","YouTube’da aç ↗":"Open on YouTube ↗","YouTube’da izle":"Watch on YouTube",
-"Anadolu Efes B – Teşvikiye A":"Anadolu Efes B vs Teşvikiye A","İstatistikler":"Statistics","Videolar":"Videos","Kariyer":"Career","Fotoğraflar":"Photos","Oyuncu Profili":"Player Profile","2026–27 Sezonu":"2026–27 Season","Türkiye Basketbol Federasyonu (TBF) resmi verileriyle maç maç performans ve sezon ortalamaları.":"Game-by-game performance and season averages from official Turkish Basketball Federation (TBF) data.","Sezonun Öne Çıkan Maçları":"Season Standout Games","Maç Görüntüleri":"Game Footage","Tam maç kayıtları ve sahadan öne çıkan anlar.":"Full game recordings and standout moments on court.","Eyüp Basket altyapısından Anadolu Efes'e uzanan gelişim yolculuğu.":"A development journey from the Eyüp Basket youth program to Anadolu Efes.","Maç günlerinden, turnuvalardan ve şampiyonluk anlarından kareler.":"Moments from game days, tournaments and championship celebrations.","İletişime Geçin":"Get in Touch","İletişim Formunu Aç →":"Open Contact Form →","2012 doğumlu Arda Duha Ardalı, 2,00 m boyunda, sol elini kullanan bir uzun forvettir. Basketbola Eyüp Basket altyapısında başladı ve 2023'te U12 kategorisinde Anadolu Efes'e transfer oldu. Efes forması altında U12, U13, U14 ve U16B takımlarında oynadı; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Bugün Anadolu Efes U16B takımında ve Okyanus Koleji okul takımında forma giyiyor.":"Born in 2012, Arda Duha Ardalı is a 2.00 m (6'7\") left-handed power forward. He started basketball in the Eyüp Basket youth program and joined Anadolu Efes at U12 level in 2023. With Efes he has played for the U12, U13, U14 and U16B teams, and was part of the squad that won both the Istanbul U14 League and the U14 Turkish Championship unbeaten in 2025–26. He currently plays for Anadolu Efes U16B and for the Okyanus College school team.","Kulüp, scout, kamp ve turnuva davetleri için aile ile iletişime geçebilirsiniz.":"For club, scouting, camp and tournament invitations, please contact the family.","Takım":"Team","Kullandığı El":"Shooting Hand","Önceki Kulüp":"Previous Club","Anadolu Efes'e Geliş":"Joined Anadolu Efes","Doğum Yılı":"Year of Birth","Ligler":"Leagues","2025 – Günümüz":"2025 – Present","Sayı / Maç":"Points / Game","Ribaund / Maç":"Rebounds / Game","Asist / Maç":"Assists / Game","Blok / Maç":"Blocks / Game","Öne Çıkan Maçlar":"Standout Games","2026–27 sezonu · Kaynak: TBF resmi istatistikleri":"2026–27 season · Source: official TBF statistics","Tam maç kayıtları ve öne çıkan anlar.":"Full game recordings and highlights.","Anadolu Efes – Pamukspor":"Anadolu Efes vs Pamukspor","Kupalar":"Trophies","Yeni":"New","Maç öncesi ısınma":"Pre-game warm-up","Maç öncesi ısınma · Aralık 2026":"Pre-game warm-up · December 2026","İstanbul BBSK A · Aralık 2026":"İstanbul BBSK A · December 2026","U14 Türkiye Şampiyonası · Tokat 2026":"U14 Turkish Championship · Tokat 2026","Penetre ve orta mesafe":"Drive and mid-range jumper","Hızlı hücum ve serbest atış":"Fast break and free throw","Köşeden üçlük":"Corner three","Öne çıkan anlar":"Key moments","Turnike ve sayı":"Layup for two","Pota altında blok":"Block at the rim","Maç özeti":"Game recap","Boyalı alanda sayı":"Bucket in the paint","Penetre ve sayı":"Drive and score","Anadolu Efes B – İstanbul BBSK A":"Anadolu Efes B vs İstanbul BBSK A","Sezon Karşılaştırması":"Season Comparison","Maç başına ortalama":"Per-game average","Şut Yüzdeleri":"Shooting","Verimlilik":"Efficiency","Serbest Atış":"Free Throws","2 Sayı":"2PT","3 Sayı":"3PT","Ribaund":"Rebounds","Asist":"Assists","Blok":"Blocks","Grafikleri Göster":"Show Charts","Grafikleri Gizle":"Hide Charts","İstanbul BBSK – Anadolu Efes":"Istanbul BBSK vs Anadolu Efes","Menü":"Menu","Ad Soyad":"Full name","Mesajınız":"Your message","Kapat":"Close","Yönetim paneli":"Admin panel"
+"Anadolu Efes B – Teşvikiye A":"Anadolu Efes B vs Teşvikiye A","İstatistikler":"Statistics","Videolar":"Videos","Kariyer":"Career","Fotoğraflar":"Photos","Oyuncu Profili":"Player Profile","2026–27 Sezonu":"2026–27 Season","Türkiye Basketbol Federasyonu (TBF) resmi verileriyle maç maç performans ve sezon ortalamaları.":"Game-by-game performance and season averages from official Turkish Basketball Federation (TBF) data.","Sezonun Öne Çıkan Maçları":"Season Standout Games","Maç Görüntüleri":"Game Footage","Tam maç kayıtları ve sahadan öne çıkan anlar.":"Full game recordings and standout moments on court.","Eyüp Basket altyapısından Anadolu Efes'e uzanan gelişim yolculuğu.":"A development journey from the Eyüp Basket youth program to Anadolu Efes.","Maç günlerinden, turnuvalardan ve şampiyonluk anlarından kareler.":"Moments from game days, tournaments and championship celebrations.","İletişime Geçin":"Get in Touch","İletişim Formunu Aç →":"Open Contact Form →","2012 doğumlu Arda Duha Ardalı, 2,00 m boyunda, sol elini kullanan bir uzun forvettir. Basketbola Eyüp Basket altyapısında başladı ve 2023'te U12 kategorisinde Anadolu Efes'e transfer oldu. Efes forması altında U12, U13, U14 ve U16B takımlarında oynadı; 2025–26 sezonunda İstanbul U14 Ligi'ni ve U14 Türkiye Şampiyonası'nı namağlup kazanan kadroda yer aldı. Bugün Anadolu Efes U16B takımında forma giyiyor.":"Born in 2012, Arda Duha Ardalı is a 2.00 m (6'7\") left-handed power forward. He started basketball in the Eyüp Basket youth program and joined Anadolu Efes at U12 level in 2023. With Efes he has played for the U12, U13, U14 and U16B teams, and was part of the squad that won both the Istanbul U14 League and the U14 Turkish Championship unbeaten in 2025–26. He currently plays for Anadolu Efes U16B.","Kulüp, scout, kamp ve turnuva davetleri için aile ile iletişime geçebilirsiniz.":"For club, scouting, camp and tournament invitations, please contact the family.","Takım":"Team","Kullandığı El":"Shooting Hand","Önceki Kulüp":"Previous Club","Anadolu Efes'e Geliş":"Joined Anadolu Efes","Doğum Yılı":"Year of Birth","Ligler":"Leagues","2025 – Günümüz":"2025 – Present","Sayı / Maç":"Points / Game","Ribaund / Maç":"Rebounds / Game","Asist / Maç":"Assists / Game","Blok / Maç":"Blocks / Game","Öne Çıkan Maçlar":"Standout Games","2026–27 sezonu · Kaynak: TBF resmi istatistikleri":"2026–27 season · Source: official TBF statistics","Tam maç kayıtları ve öne çıkan anlar.":"Full game recordings and highlights.","Anadolu Efes – Pamukspor":"Anadolu Efes vs Pamukspor","Kupalar":"Trophies","Yeni":"New","Maç öncesi ısınma":"Pre-game warm-up","Maç öncesi ısınma · Aralık 2026":"Pre-game warm-up · December 2026","İstanbul BBSK A · Aralık 2026":"İstanbul BBSK A · December 2026","U14 Türkiye Şampiyonası · Tokat 2026":"U14 Turkish Championship · Tokat 2026","Penetre ve orta mesafe":"Drive and mid-range jumper","Hızlı hücum ve serbest atış":"Fast break and free throw","Köşeden üçlük":"Corner three","Öne çıkan anlar":"Key moments","Turnike ve sayı":"Layup for two","Pota altında blok":"Block at the rim","Maç özeti":"Game recap","Boyalı alanda sayı":"Bucket in the paint","Penetre ve sayı":"Drive and score","Anadolu Efes B – İstanbul BBSK A":"Anadolu Efes B vs İstanbul BBSK A","Sezon Karşılaştırması":"Season Comparison","Maç başına ortalama":"Per-game average","Şut Yüzdeleri":"Shooting","Verimlilik":"Efficiency","Serbest Atış":"Free Throws","2 Sayı":"2PT","3 Sayı":"3PT","Ribaund":"Rebounds","Asist":"Assists","Blok":"Blocks","Grafikleri Göster":"Show Charts","Grafikleri Gizle":"Hide Charts","İstanbul BBSK – Anadolu Efes":"Istanbul BBSK vs Anadolu Efes","Menü":"Menu","Ad Soyad":"Full name","Mesajınız":"Your message","Kapat":"Close","Yönetim paneli":"Admin panel"
 };
 const RX=[
  [/^(\d+\/\d+) %(\d+)$/,"$1 $2%"],
@@ -2530,7 +2530,7 @@ const TITLE={tr:document.title,en:"Arda Duha Ardalı – Basketball Player | #34
 const md=document.querySelector('meta[name=description]');const DESC={tr:md?md.content:'',en:"Arda Duha Ardalı – 2.00 m (6'7\") left-handed power forward, Anadolu Efes U16B (Istanbul, Türkiye). Statistics, game videos, career and championships."};
 function apply(){
   busy=true;doNode(document.body);mo.takeRecords();busy=false;
-  document.documentElement.lang=LANG;document.title=TITLE[LANG];if(md)md.content=DESC[LANG];
+  document.documentElement.lang=LANG;document.querySelectorAll('.cv-link').forEach(a=>a.href='/cv/Arda-Duha-Ardali-CV-'+(LANG==='en'?'EN':'TR')+'.pdf');document.title=TITLE[LANG];if(md)md.content=DESC[LANG];
   document.querySelectorAll('.lang-sw button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
 }
 const mo=new MutationObserver(ms=>{if(busy)return;busy=true;for(const m of ms){if(m.type==='characterData'){const n=m.target;orig.set(n,n.nodeValue);doNode(n)}else m.addedNodes.forEach(doNode)}mo.takeRecords();busy=false});mo.observe(document.body,{childList:true,subtree:true,characterData:true});
